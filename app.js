@@ -7,29 +7,50 @@
  function destroyPlayback(){ if(hls){hls.destroy();hls=null;} video.pause();video.removeAttribute('src');video.load();embed.src='about:blank';embed.hidden=true;video.hidden=false; }
  function status(title,msg,retry=false){$('playerStatus').textContent=title;$('playerMessage').textContent=msg;$('retryBtn').hidden=!retry;}
  function failMessage(ch, message){overlay.hidden=false;overlay.innerHTML=`<div class="tv-icon">!</div><h2>Señal no disponible dentro de la app</h2><p>${message}</p><p class="overlay-sub">La página oficial puede tener protección contra inserción o requerir autenticación. No se abrirá fuera de ECUADOR TV MAX.</p>`;status('No se pudo iniciar la reproducción', 'Fuente oficial pendiente de habilitación interna.', true);$('sourceLabel').textContent='FUENTE NO INSERTABLE';}
- function playChannel(ch){selected=ch;destroyPlayback();$('playingName').textContent=ch.name;$('channelTitle').textContent=ch.name;$('channelDescription').textContent=ch.description;$('favoriteBtn').disabled=false;$('favoriteBtn').textContent=favorites.includes(ch.id)?'★ Guardado':'☆ Guardar';$('sourceLabel').textContent='REPRODUCTOR INTERNO';overlay.hidden=true;status('Conectando…','Comprobando la fuente configurada.');
-   const stream=safeUrl(ch.streamUrl,'stream'), frame=safeUrl(ch.embedUrl,'embed');
-   if(stream){$('sourceLabel').textContent='SEÑAL HLS AUTORIZADA';if(window.Hls && Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:30});hls.loadSource(stream);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().then(()=>status('Reproduciendo', 'Señal HLS dentro del reproductor.')).catch(()=>status('Toca reproducir','El navegador requiere iniciar el video manualmente.'));});hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)failMessage(ch,'La señal HLS devolvió un error o no permite esta reproducción.');});}else if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=stream;video.play().then(()=>status('Reproduciendo','Señal HLS nativa.')).catch(()=>status('Toca reproducir','El navegador requiere iniciar el video manualmente.'));}else failMessage(ch,'Este navegador no admite HLS en esta configuración.');
-   } else if(frame){$('sourceLabel').textContent='REPRODUCTOR OFICIAL INSERTADO';embed.hidden=false;video.hidden=true;embed.src=frame;let loaded=false;embed.addEventListener('load',()=>{loaded=true;status('Reproductor oficial cargado','Si el proveedor permite la inserción, la señal aparecerá aquí.');},{once:true});setTimeout(()=>{if(selected?.id===ch.id&&!loaded)failMessage(ch,'El proveedor no respondió al reproductor insertado.');},9000);
-   } else if(ch.officialUrl){
-     // Best-effort: render the broadcaster's own live page inside the clipped player.
-     // The broadcaster may refuse framing (CSP/X-Frame-Options), require login, or geo-restrict playback.
-     $('sourceLabel').textContent='PÁGINA OFICIAL · PRUEBA EN REPRODUCTOR';
-     video.hidden=true;embed.hidden=false;embed.title='Página oficial de '+ch.name+' dentro de ECUADOR TV MAX';
+ function playChannel(ch){
+   selected=ch; destroyPlayback();
+   $('playingName').textContent=ch.name; $('channelTitle').textContent=ch.name;
+   $('channelDescription').textContent=ch.description; $('favoriteBtn').disabled=false;
+   $('favoriteBtn').textContent=favorites.includes(ch.id)?'★ Guardado':'☆ Guardar';
+   $('sourceLabel').textContent=ch.sourceType || 'REPRODUCTOR INTERNO';
+   overlay.hidden=true; status('Conectando…','Preparando la fuente configurada.');
+   const urls=[ch.streamUrl,...(ch.fallbackUrls||[])].filter(Boolean).filter(u=>safeUrl(u,'stream'));
+   const frame=safeUrl(ch.embedUrl,'embed');
+   if(urls.length){
+     let index=0;
+     const attempt=()=>{
+       if(!selected || selected.id!==ch.id) return;
+       if(hls){hls.destroy();hls=null;}
+       video.pause(); video.removeAttribute('src'); video.load();
+       const url=urls[index]; $('sourceLabel').textContent='HLS · FUENTE '+(index+1)+'/'+urls.length;
+       status('Cargando señal HLS','Si la fuente está disponible, aparecerá en este reproductor.');
+       if(window.Hls && Hls.isSupported()){
+         hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:30,manifestLoadingTimeOut:15000,levelLoadingTimeOut:15000,fragLoadingTimeOut:20000});
+         hls.loadSource(url); hls.attachMedia(video);
+         hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().then(()=>status('Reproduciendo','Señal HLS dentro de ECUADOR TV MAX.')).catch(()=>status('Listo para reproducir','Toca el botón de reproducción del video.')));
+         hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal){hls.destroy();hls=null;if(index<urls.length-1){index++;attempt();}else failMessage(ch,'La lista HLS no respondió o el servidor bloqueó la reproducción desde este dominio.');}});
+       } else if(video.canPlayType('application/vnd.apple.mpegurl')){
+         video.src=url; video.play().then(()=>status('Reproduciendo','Señal HLS nativa.')).catch(()=>status('Listo para reproducir','Toca el botón de reproducción del video.'));
+         video.onerror=()=>{if(index<urls.length-1){index++;attempt();}else failMessage(ch,'El navegador no pudo cargar esta señal HLS.');};
+       } else failMessage(ch,'Este navegador no admite HLS en esta configuración.');
+     };
+     attempt();
+   } else if(frame){
+     $('sourceLabel').textContent='REPRODUCTOR INCRUSTADO'; embed.hidden=false; video.hidden=true;
+     embed.title='Reproductor incrustado de '+ch.name;
      embed.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
-     embed.src=ch.officialUrl;
-     status('Intentando cargar la señal oficial','La página del canal se está intentando mostrar dentro del reproductor. La reproducción depende de que el canal permita inserción.');
-     let settled=false;
-     const onLoad=()=>{settled=true; if(selected?.id===ch.id) status('Página oficial cargada','Comprueba si el reproductor del canal aparece dentro de este marco. Si el proveedor bloquea la inserción, no se podrá reproducir aquí.');};
-     embed.addEventListener('load',onLoad,{once:true});
-     setTimeout(()=>{if(selected?.id===ch.id&&!settled) status('La señal no respondió','El proveedor puede bloquear la inserción o requerir autenticación. No se abrirá una ventana externa.');},12000);
-   } else {failMessage(ch,'La fuente de reproducción interna de este canal todavía no está verificada.');}
+     embed.src=frame;
+     status('Cargando reproductor','La plataforma puede aplicar restricciones regionales o de inserción.');
+     let loaded=false;
+     embed.addEventListener('load',()=>{loaded=true;if(selected?.id===ch.id)status('Reproductor cargado','Si el directo está activo y permite inserción, se verá aquí.');},{once:true});
+     setTimeout(()=>{if(selected?.id===ch.id&&!loaded)failMessage(ch,'La plataforma no respondió al reproductor incrustado.');},12000);
+   } else failMessage(ch,'No hay una fuente interna configurada y validada para este canal.');
    render();
  }
- function render(){const filtered=channels.filter(c=>{const match=(c.name+' '+c.region+' '+c.tag).toLowerCase().includes(query);const group=filter==='Todos'||(filter==='Favoritos'?favorites.includes(c.id):filter==='Nacional'?c.category==='Nacional':c.category==='Regional');return match&&group;});$('channelCount').textContent=filtered.length;list.innerHTML='';if(!filtered.length){list.innerHTML='<div class="empty">No hay canales en esta búsqueda.</div>';return;}filtered.forEach(ch=>{const b=document.createElement('button');b.className='channel-card'+(selected?.id===ch.id?' selected':'');b.innerHTML=`<span class="channel-logo" style="--logo:${ch.color}">${ch.initials}</span><span class="channel-meta"><strong>${ch.name}</strong><small>${ch.tag} · ${ch.region}</small><em>${ch.status==='official-page'?'Página oficial localizada · stream interno pendiente':'Fuente por verificar'}</em></span><span class="play-small">▶</span>`;b.addEventListener('click',()=>playChannel(ch));list.appendChild(b);});}
+ function render(){const filtered=channels.filter(c=>{const match=(c.name+' '+c.region+' '+c.tag).toLowerCase().includes(query);const group=filter==='Todos'||(filter==='Favoritos'?favorites.includes(c.id):filter==='Nacional'?c.category==='Nacional':c.category==='Regional');return match&&group;});$('channelCount').textContent=filtered.length;list.innerHTML='';if(!filtered.length){list.innerHTML='<div class="empty">No hay canales en esta búsqueda.</div>';return;}filtered.forEach(ch=>{const b=document.createElement('button');b.className='channel-card'+(selected?.id===ch.id?' selected':'');b.innerHTML=`<span class="channel-logo" style="--logo:${ch.color}">${ch.initials}</span><span class="channel-meta"><strong>${ch.name}</strong><small>${ch.tag} · ${ch.region}</small><em>${ch.sourceType || 'Fuente no configurada'}</em></span><span class="play-small">▶</span>`;b.addEventListener('click',()=>playChannel(ch));list.appendChild(b);});}
  $('searchInput').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();render();});$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();});
  $('favoriteBtn').addEventListener('click',()=>{if(!selected)return;favorites=favorites.includes(selected.id)?favorites.filter(x=>x!==selected.id):[...favorites,selected.id];localStorage.setItem('etv-favs',JSON.stringify(favorites));$('favoriteBtn').textContent=favorites.includes(selected.id)?'★ Guardado':'☆ Guardar';render();});
- $('retryBtn').addEventListener('click',()=>selected&&playChannel(selected));$('themeBtn').addEventListener('click',()=>document.body.classList.toggle('light'));$('aboutBtn').addEventListener('click',()=>{$('sourceLinks').innerHTML=channels.map(c=>`<a href="${c.officialUrl}" target="_blank" rel="noopener noreferrer">${c.name} — sitio oficial / referencia ↗</a>`).join('');$('aboutDialog').showModal();});$('closeDialog').addEventListener('click',()=>$('aboutDialog').close());$('year').textContent=new Date().getFullYear();render();
+ $('retryBtn').addEventListener('click',()=>selected&&playChannel(selected));$('themeBtn').addEventListener('click',()=>document.body.classList.toggle('light'));$('aboutBtn').addEventListener('click',()=>{$('sourceLinks').innerHTML=channels.map(c=>`<div>${c.name} — ${c.sourceType || 'sin fuente'}: ${c.streamUrl || c.embedUrl || 'sin URL configurada'}</div>`).join('');$('aboutDialog').showModal();});$('closeDialog').addEventListener('click',()=>$('aboutDialog').close());$('year').textContent=new Date().getFullYear();render();
  let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true;});
  if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

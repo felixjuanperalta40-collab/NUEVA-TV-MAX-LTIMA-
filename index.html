@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#08111f"><meta name="description" content="ECUADOR TV MAX: guía y reproductor interno de canales ecuatorianos autorizados.">
+  <meta name="theme-color" content="#08111f"><meta name="description" content="ECUADOR TV MAX: guía y reproductor interno de fuentes HLS e inserciones de canales ecuatorianos.">
   <title>ECUADOR TV MAX</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script><script src="channels.js" defer></script><script src="app.js" defer></script>
@@ -21,8 +21,8 @@
       </div>
       <div class="player-foot"><div><strong id="playerStatus">Listo para reproducir</strong><small id="playerMessage">Selecciona un canal de la guía.</small></div><button id="retryBtn" class="retry-btn" hidden>Reintentar</button></div>
     </div>
-    <div class="now-info"><div><span class="muted">ESTÁS VIENDO</span><h1 id="channelTitle">Explora los canales de Ecuador</h1><p id="channelDescription">Noticias, entretenimiento, deportes y programación nacional.</p></div><button id="favoriteBtn" class="favorite-btn" disabled>☆ Guardar</button></div>
-    <div class="notice"><span>ⓘ</span><p>ECUADOR TV MAX no retransmite ni aloja señales. Integra fuentes oficiales o streams para los que tengas autorización. Algunos canales exigen cuenta, bloquean la inserción o limitan el acceso por región.</p></div>
+    <div class="now-info"><div><span class="muted">ESTÁS VIENDO</span><h1 id="channelTitle">Explora los canales de Ecuador</h1><p id="channelDescription">Selecciona una fuente HLS o un reproductor incrustado compatible.</p></div><button id="favoriteBtn" class="favorite-btn" disabled>☆ Guardar</button></div>
+    <div class="notice"><span>ⓘ</span><p>ECUADOR TV MAX no aloja señales. Solo integra fuentes HLS o reproductores incrustados identificados como disponibles públicamente. La disponibilidad puede variar por región, CORS, protección del proveedor o cambios de URL. Una fuente catalogada no garantiza permiso para retransmisión comercial.</p></div>
   </section>
   <aside class="guide-column">
     <div class="guide-head"><div><div class="section-kicker">GUÍA DE CANALES</div><h2>Canales de Ecuador</h2></div><span id="channelCount" class="count">0</span></div>
@@ -33,5 +33,5 @@
   </aside>
 </main>
 <footer><span>© <span id="year"></span> ECUADOR TV MAX</span><span>Proyecto independiente · No afiliado a las televisoras</span><button id="aboutBtn">Acerca de / Fuentes</button></footer>
-<dialog id="aboutDialog"><div class="dialog-head"><h2>Fuentes y configuración</h2><button id="closeDialog" class="icon-btn">✕</button></div><p>Los botones de reproducción utilizan únicamente señales HLS o reproductores incrustables configurados por el administrador y autorizados por sus titulares. Las páginas oficiales pueden impedir que se muestren dentro de otra web.</p><h3>Configurar una señal autorizada</h3><p>Edita <code>channels.js</code> y agrega el enlace directo HLS autorizado en <code>streamUrl</code>, o un enlace de inserción permitido en <code>embedUrl</code>. No uses enlaces de páginas intermediarias como si fueran streams.</p><div id="sourceLinks" class="source-links"></div></dialog>
+<dialog id="aboutDialog"><div class="dialog-head"><h2>Fuentes y configuración</h2><button id="closeDialog" class="icon-btn">✕</button></div><p>La app no carga páginas web de canales como sustituto del video. Usa HLS directo o un reproductor incrustado. Las fuentes pueden dejar de funcionar, aplicar geobloqueo o bloquear inserciones.</p><h3>Configurar una señal autorizada</h3><p>Edita <code>channels.js</code> y agrega una URL HTTPS HLS autorizada en <code>streamUrl</code>, URLs alternas autorizadas en <code>fallbackUrls</code>, o un enlace de inserción permitido en <code>embedUrl</code>. No agregues enlaces de listas IPTV no verificadas ni señales de pago.</p><div id="sourceLinks" class="source-links"></div></dialog>
 </body></html>

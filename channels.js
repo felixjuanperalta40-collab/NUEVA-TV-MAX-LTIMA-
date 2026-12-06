@@ -1,22 +1,22 @@
-/*
- * Fuentes oficiales conocidas. Las URLs oficiales de páginas en vivo se usan
- * como referencia; NO se asume que acepten iframe. Para reproducción interna
- * directa, el titular debe proporcionar un HLS .m3u8 o embed autorizado.
+/* Catálogo depurado: solo fuentes directas o inserciones identificadas en un índice curado.
+ * La presencia de una URL no garantiza disponibilidad regional ni autorización de retransmisión
+ * comercial. No se incluyen páginas web de canales como fallback ni streams de listas pirata.
  */
 window.TV_CHANNELS = [
- {id:'ecuavisa',name:'Ecuavisa',category:'Nacional',region:'Nacional',tag:'Noticias · Entretenimiento',initials:'EC',color:'#e33b35',officialUrl:'https://www.ecuavisa.com/envivo',streamUrl:'',embedUrl:'',description:'Noticias, información y entretenimiento nacional.',status:'official-page'},
- {id:'teleamazonas',name:'Teleamazonas',category:'Nacional',region:'Nacional',tag:'Noticias · Variedades',initials:'TA',color:'#e7a52c',officialUrl:'https://www.teleamazonas.com/',streamUrl:'',embedUrl:'',description:'Noticias y programación nacional. Su señal en vivo puede requerir cuenta.',status:'official-page'},
- {id:'tc',name:'TC Televisión',category:'Nacional',region:'Nacional',tag:'Noticias · Entretenimiento',initials:'TC',color:'#ed3c35',officialUrl:'https://tctelevision.com/envivo/',streamUrl:'',embedUrl:'',description:'Señal en vivo y programación de TC Televisión.',status:'official-page'},
- {id:'rts',name:'RTS',category:'Nacional',region:'Nacional',tag:'Noticias · Entretenimiento',initials:'RTS',color:'#e9a32a',officialUrl:'https://www.rts.com.ec/envivo/',streamUrl:'',embedUrl:'',description:'Red Telesistema: actualidad, deportes y entretenimiento.',status:'official-page'},
- {id:'gamavision',name:'Gamavisión',category:'Nacional',region:'Nacional',tag:'Noticias · Variedades',initials:'GAMA',color:'#239b72',officialUrl:'https://gamavision.com/live',streamUrl:'',embedUrl:'',description:'Noticias, deportes y entretenimiento.',status:'official-page'},
- {id:'ecuadortv',name:'Ecuador TV',category:'Nacional',region:'Nacional',tag:'Público · Cultura',initials:'ECTV',color:'#2e8cbd',officialUrl:'https://www.ecuadortv.ec/',streamUrl:'',embedUrl:'',description:'Canal público ecuatoriano: información y cultura.',status:'official-page'},
- {id:'oromar',name:'Oromar TV',category:'Nacional',region:'Manabí',tag:'Noticias · Cultura',initials:'OTV',color:'#2f9e87',officialUrl:'https://oromartv.com/tv-en-vivo',streamUrl:'',embedUrl:'',description:'Canal ecuatoriano con programación regional y nacional.',status:'official-page'},
- {id:'rtu',name:'RTU',category:'Nacional',region:'Nacional',tag:'Información · Cultura',initials:'RTU',color:'#6a65c8',officialUrl:'https://canalrtu.tv/en-vivo/',streamUrl:'',embedUrl:'',description:'Canal RTU de Ecuador.',status:'official-page'},
- {id:'tvc',name:'TVC / Televicentro',category:'Nacional',region:'Nacional',tag:'Noticias · Entretenimiento',initials:'TVC',color:'#bd4c7d',officialUrl:'https://www.televicentro.com/',streamUrl:'',embedUrl:'',description:'Noticias y programación ecuatoriana.',status:'official-page'},
- {id:'telerama',name:'Telerama',category:'Nacional',region:'Azuay',tag:'Cultura · Noticias',initials:'TEL',color:'#3975ba',officialUrl:'https://telerama.ec/',streamUrl:'',embedUrl:'',description:'Información, cultura y entretenimiento.',status:'official-page'},
- {id:'canela',name:'Canela TV',category:'Nacional',region:'Nacional',tag:'Entretenimiento',initials:'CAN',color:'#d87535',officialUrl:'https://www.canelatv.com/',streamUrl:'',embedUrl:'',description:'Canal de entretenimiento ecuatoriano.',status:'verify'},
- {id:'canaluno',name:'Canal Uno',category:'Nacional',region:'Nacional',tag:'Entretenimiento',initials:'UNO',color:'#b34c9c',officialUrl:'https://www.tvenvivoecuador.com/canales-en-vivo/canal-uno-en-vivo',streamUrl:'',embedUrl:'',description:'Canal incluido en directorios de televisión ecuatoriana; confirmar fuente oficial vigente.',status:'verify'},
- {id:'ecotel',name:'Ecotel TV',category:'Regional',region:'Loja',tag:'Noticias · Loja',initials:'ECO',color:'#258a9d',officialUrl:'https://www.ecotel.tv/',streamUrl:'',embedUrl:'',description:'Información y programación desde Loja.',status:'verify'},
- {id:'manavision',name:'Manavisión',category:'Regional',region:'Manabí',tag:'Noticias · Manabí',initials:'MNV',color:'#399b6d',officialUrl:'https://www.manavision.ec/',streamUrl:'',embedUrl:'',description:'Televisión regional de Manabí.',status:'verify'},
- {id:'telesucesos',name:'Telesucesos',category:'Regional',region:'Quito',tag:'Información · Quito',initials:'TS',color:'#8c6bb5',officialUrl:'https://www.telesucesos.net/',streamUrl:'',embedUrl:'',description:'Canal regional ecuatoriano.',status:'verify'}
+  {
+    id: 'oromar', name: 'Oromar TV', category: 'Nacional', region: 'Ecuador',
+    tag: 'Noticias · Actualidad · Cultura', initials: 'OTV', color: '#2f9e87',
+    streamUrl: 'https://stream.oromar.tv/hls/oromartv_hi/index.m3u8',
+    fallbackUrls: [], embedUrl: '',
+    description: 'Señal HLS directa catalogada para Oromar TV.',
+    sourceType: 'HLS directo', sourceStatus: 'catalogued'
+  },
+  {
+    id: 'teleamazonas', name: 'Teleamazonas', category: 'Nacional', region: 'Ecuador',
+    tag: 'Noticias · Variedades', initials: 'TA', color: '#e7a52c',
+    streamUrl: '', fallbackUrls: [],
+    embedUrl: 'https://www.youtube.com/embed/live_stream?channel=UCCwRtme3lumNRQXMO2EvCvw&autoplay=1',
+    description: 'Directo del canal oficial mediante el reproductor incrustado de YouTube.',
+    sourceType: 'Embed autorizado de plataforma', sourceStatus: 'catalogued'
+  }
 ];
