@@ -9,8 +9,8 @@ El catálogo muestra 10 canales: Oromar TV, Teleamazonas, Ecuavisa, RTS, TC Tele
 Fuentes configuradas en esta versión:
 - **Oromar TV:** señal HLS directa `oromar.tv`.
 - **Teleamazonas:** reproductor incrustado de YouTube del canal.
-- **RTS:** reproductor incrustado de YouTube del canal oficial RTS La Noticia.
-- **TC Televisión:** reproductor incrustado de YouTube del canal oficial TC Televisión.
+- **RTS:** página oficial En Vivo (`rts.com.ec/envivo/`) cargada en el reproductor interno; su inserción puede estar restringida por el sitio.
+- **TC Televisión:** página oficial En Vivo (`tctelevision.com/envivo/`) cargada en el reproductor interno; su inserción puede estar restringida por el sitio.
 - **Gamavisión:** reproductor Restream enlazado desde la página oficial de Gamavisión.
 
 Los canales Ecuavisa, Ecuador TV, RTU, TVC y Telerama aparecen en la guía, pero siguen pendientes de una fuente que se pueda insertar y cuyo uso esté permitido. No se inventan enlaces HLS ni se extraen señales privadas.
@@ -34,3 +34,6 @@ Los canales Ecuavisa, Ecuador TV, RTU, TVC y Telerama aparecen en la guía, pero
 ## Añadir una fuente
 
 Edita `channels.js`. Para HLS configura `streamUrl` con una URL HTTPS `.m3u8` cuyo uso esté permitido y cuyo servidor acepte reproducción desde el dominio de la app. Para inserciones permitidas configura `embedUrl` con la URL oficial de inserción del proveedor.
+
+
+Actualización técnica: se reemplazaron los enlaces genéricos de directos de YouTube de RTS y TC por sus páginas oficiales En Vivo, porque el reproductor de YouTube solo funciona cuando el canal mantiene un directo activo y permite inserción. Se incrementó la versión de caché de la PWA para evitar conservar archivos antiguos.

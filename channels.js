@@ -31,17 +31,17 @@ window.TV_CHANNELS = [
     id: 'rts', name: 'RTS', category: 'Nacional', region: 'Ecuador',
     tag: 'Noticias · Entretenimiento', initials: 'RTS', color: '#b83245',
     streamUrl: '', fallbackUrls: [],
-    embedUrl: 'https://www.youtube.com/embed/live_stream?channel=UCbJlOuKPXNgdSk4CjEgqvjA&autoplay=1',
-    description: 'Transmisión en vivo del canal oficial RTS La Noticia, mediante el reproductor incrustado de YouTube. Si no hay directo activo, el reproductor puede indicar que no está disponible.',
-    sourceType: 'YouTube oficial incrustado', sourceStatus: 'configured'
+    embedUrl: 'https://www.rts.com.ec/envivo/',
+    description: 'Página oficial En Vivo de RTS cargada dentro del reproductor de ECUADOR TV MAX. La inserción depende de las políticas técnicas del sitio.',
+    sourceType: 'Reproductor oficial RTS', sourceStatus: 'configured'
   },
   {
     id: 'tc', name: 'TC Televisión', category: 'Nacional', region: 'Ecuador',
     tag: 'Noticias · Variedades', initials: 'TC', color: '#3b73ad',
     streamUrl: '', fallbackUrls: [],
-    embedUrl: 'https://www.youtube.com/embed/live_stream?channel=UCMDsWeFwRQ5BRzNLFzpc-ew&autoplay=1',
-    description: 'Transmisión en vivo del canal oficial TC Televisión, mediante el reproductor incrustado de YouTube. Si no hay directo activo o la señal no admite inserción, se mostrará un aviso.',
-    sourceType: 'YouTube oficial incrustado', sourceStatus: 'configured'
+    embedUrl: 'https://tctelevision.com/envivo/',
+    description: 'Página oficial EN VIVO de TC Televisión cargada dentro del reproductor de ECUADOR TV MAX. La inserción depende de las políticas técnicas del sitio.',
+    sourceType: 'Reproductor oficial TC', sourceStatus: 'configured'
   },
   {
     id: 'gamavision', name: 'Gamavisión', category: 'Nacional', region: 'Ecuador',
