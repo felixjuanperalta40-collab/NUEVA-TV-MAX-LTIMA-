@@ -1,57 +1,36 @@
-# ECUADOR TV MAX — versión HLS depurada
+# ECUADOR TV MAX
 
-Aplicación web estática para GitHub Pages, Android y escritorio. Incluye reproductor HTML5/HLS.js, reproductor incrustado cuando el proveedor lo permite, favoritos locales, búsqueda, modo PWA y recuperación ante errores HLS.
+Aplicación web instalable (PWA) para consultar y reproducir canales ecuatorianos dentro de un reproductor integrado.
 
-## Fuentes incluidas
+## Catálogo y fuentes configuradas
 
-- **Oromar TV:** HLS `https://stream.oromar.tv/hls/oromartv_hi/index.m3u8`, listado en el catálogo curado Teleonline para Ecuador. La disponibilidad debe comprobarse desde el navegador y puede variar por región o CORS.
-- **Teleamazonas:** reproductor incrustado del canal de YouTube indicado en el catálogo curado. Se muestra dentro del reproductor de la app; no abre una pestaña externa.
+El catálogo muestra 10 canales: Oromar TV, Teleamazonas, Ecuavisa, RTS, TC Televisión, Gamavisión, Ecuador TV, RTU, TVC y Telerama.
 
-No se incluyen páginas HTML de televisoras como fallback. Tampoco se incorporan enlaces comunitarios sin autorización verificable, fuentes HTTP inseguras, señales de pago ni enlaces pirateados.
+Fuentes configuradas en esta versión:
+- **Oromar TV:** señal HLS directa `oromar.tv`.
+- **Teleamazonas:** reproductor incrustado de YouTube del canal.
+- **RTS:** reproductor incrustado de YouTube del canal oficial RTS La Noticia.
+- **TC Televisión:** reproductor incrustado de YouTube del canal oficial TC Televisión.
+- **Gamavisión:** reproductor Restream enlazado desde la página oficial de Gamavisión.
 
-## Limitación importante
+Los canales Ecuavisa, Ecuador TV, RTU, TVC y Telerama aparecen en la guía, pero siguen pendientes de una fuente que se pueda insertar y cuyo uso esté permitido. No se inventan enlaces HLS ni se extraen señales privadas.
 
-No es técnicamente posible garantizar que todas las señales transmitan sin error solo por añadir una URL. El servidor puede bloquear CORS, geolocalizar, rotar tokens, exigir cabeceras o retirar el stream. En la revisión documental disponible, solo Oromar figura con URL HLS directa en el catálogo curado de Ecuador; Teleamazonas figura con inserción del canal oficial. Por eso no se inventan URLs para Ecuavisa, TC, RTS, Gamavisión, Ecuador TV, RTU, TVC ni Telerama.
+## Avisos importantes
 
-La presencia de una URL en un directorio no equivale por sí sola a una licencia de retransmisión comercial. Antes de distribuir públicamente la app o monetizarla, confirma los permisos con cada titular.
+- Estas integraciones usan los reproductores de las plataformas/canales, no copian ni retransmiten una señal HLS propia.
+- Que un reproductor esté publicado o incrustado en la página del canal no equivale a una licencia general para retransmisión comercial, redistribución, descarga o monetización. Para esos usos hay que obtener autorización escrita del titular.
+- La reproducción depende de que el directo esté activo, de las reglas de inserción, la región, la conexión y las políticas de cada proveedor.
+- El proyecto no abre páginas externas automáticamente: las fuentes se cargan en el reproductor integrado. Algunas plataformas pueden mostrar controles, avisos o restricciones propios.
+- La inclusión de una fuente no constituye una prueba de que haya sido probada en todos los dispositivos o territorios.
 
-## Reproducción
-
-- HLS.js para navegadores Chromium/Android.
-- HLS nativo cuando el navegador lo admite.
-- Alternancia automática por `fallbackUrls` si se configuran fuentes adicionales autorizadas.
-- Errores fatales dentro del reproductor; no abre sitios externos.
-- Los reproductores incrustados permanecen dentro del marco de video.
-
-## Ejecutar y publicar
+## Publicar en GitHub Pages
 
 1. Descomprime el ZIP.
-2. Sube el contenido de la carpeta `ecuador_tv_max` a la raíz de un repositorio GitHub.
-3. En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**.
-4. Abre la URL HTTPS de Pages.
+2. Sube el contenido de la carpeta `ecuador_tv_max` a la raíz de tu repositorio.
+3. En GitHub, abre **Settings → Pages**.
+4. Selecciona la rama principal y la carpeta `/ (root)` y guarda.
+5. Espera a que GitHub Pages publique la aplicación.
 
-Para probar localmente, sirve la carpeta mediante un servidor HTTP; algunas funciones PWA no funcionan abriendo `index.html` directamente.
+## Añadir una fuente
 
-## Añadir un stream
-
-En `channels.js`, agrega solo una fuente HTTPS que tengas derecho a insertar:
-
-```js
-{
-  id: 'canal-ejemplo',
-  name: 'Canal Ejemplo',
-  category: 'Nacional',
-  region: 'Ecuador',
-  tag: 'Noticias',
-  initials: 'CE',
-  color: '#2f9e87',
-  streamUrl: 'https://servidor-autorizado.example/live/index.m3u8',
-  fallbackUrls: [],
-  embedUrl: '',
-  description: 'Señal en directo',
-  sourceType: 'HLS directo',
-  sourceStatus: 'configured'
-}
-```
-
-No uses enlaces extraídos de servicios de pago, listas IPTV sin autorización o páginas HTML como si fueran archivos `.m3u8`.
+Edita `channels.js`. Para HLS configura `streamUrl` con una URL HTTPS `.m3u8` cuyo uso esté permitido y cuyo servidor acepte reproducción desde el dominio de la app. Para inserciones permitidas configura `embedUrl` con la URL oficial de inserción del proveedor.
