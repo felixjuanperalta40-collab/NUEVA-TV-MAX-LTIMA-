@@ -37,3 +37,13 @@ Edita `channels.js`. Para HLS configura `streamUrl` con una URL HTTPS `.m3u8` cu
 
 
 Actualización técnica: se reemplazaron los enlaces genéricos de directos de YouTube de RTS y TC por sus páginas oficiales En Vivo, porque el reproductor de YouTube solo funciona cuando el canal mantiene un directo activo y permite inserción. Se incrementó la versión de caché de la PWA para evitar conservar archivos antiguos.
+
+
+## Mejoras para Smart TV
+- Interfaz ampliada para pantallas grandes (televisores 1080p y 4K).
+- Botones, tipografía y tarjetas de canales más grandes.
+- Navegación de la guía con flechas del control remoto y selección con OK/Enter.
+- Botón para ampliar el reproductor a pantalla completa.
+- Archivos con versión de caché renovada para evitar que el televisor siga mostrando la interfaz antigua.
+
+Nota: la compatibilidad de reproducción depende del navegador del televisor y de las restricciones de cada proveedor de señal. Para televisores antiguos, se recomienda abrir la app desde un navegador actualizado o un dispositivo Android TV/Google TV.
